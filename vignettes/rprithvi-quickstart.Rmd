@@ -1,0 +1,141 @@
+---
+title: "Getting Started with rprithvi: Multi-Temporal Prithvi-EO-2.0 Embeddings in R"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with rprithvi: Multi-Temporal Prithvi-EO-2.0 Embeddings in R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+has_torch <- requireNamespace("torch", quietly = TRUE) && torch::torch_is_installed()
+```
+
+## Overview
+
+`rprithvi` provides a native R interface to the **IBM / NASA / Jülich Prithvi-EO-2.0**
+family of multi-temporal Earth-observation foundation models (`tiny-TL`,
+`100M-TL`, `300M`, `300M-TL`, `600M`, and `600M-TL`; Szwarcman et al. 2024).
+Because `rprithvi` links directly to C++ `LibTorch` via `{torch}` and loads
+weights from `{safetensors}`, inference and fine-tuning run natively on CPU,
+CUDA, Intel Arc XPU, or Apple Silicon MPS with **zero Python, `reticulate`, or
+Conda dependencies**.
+
+## 1. Exploring Prithvi-EO-2.0 Architectures and 6-Band HLS Sensors
+
+`rprithvi` supports all six official Prithvi-EO-2.0 encoder scales across four
+preconfigured Harmonized Landsat Sentinel-2 (`HLS`) and compatible 6-band
+surface-reflectance platforms (`blue`, `green`, `red`, `nir08`, `swir16`,
+`swir22`):
+
+```{r}
+library(rprithvi)
+
+prithvi_models()
+prithvi_sensors()
+```
+
+Inspect the exact HLS V2 normalization statistics and Planetary Computer STAC
+asset mapping for `hls2-s30` (Sentinel-2 MSI harmonized to 30 m):
+
+```{r}
+prithvi_sensor_spec("hls2-s30")
+```
+
+## 2. Single-Date and Multi-Temporal Embeddings (`terra::SpatRaster`)
+
+To run examples offline in milliseconds without downloading checkpoints,
+`prithvi_synthetic_encoder()` creates a compact `32`-dimensional encoder
+sharing the exact 3D spatio-temporal `PrithviViT` architecture. In production,
+replace it with `prithvi_load_encoder("eo-2.0-300m-fp16")` or
+`prithvi_load_encoder("eo-2.0-tiny-tl")`.
+
+```{r, eval = has_torch}
+enc <- prithvi_synthetic_encoder()
+
+# Simulate a 3-season phenological sequence (dry, onset, peak greenness)
+make_hls_frame <- function(seed_offset) {
+  set.seed(100 + seed_offset)
+  r <- terra::rast(
+    nrows = 32, ncols = 32, nlyr = 6,
+    xmin = 630000, xmax = 630960, ymin = 2120000, ymax = 2120960,
+    crs = "EPSG:32613",
+    vals = runif(32 * 32 * 6, min = 300, max = 3200)
+  )
+  names(r) <- c("blue", "green", "red", "nir08", "swir16", "swir22")
+  r
+}
+
+t1_dry  <- make_hls_frame(1)
+t2_grow <- make_hls_frame(2)
+t3_peak <- make_hls_frame(3)
+attr(t1_dry, "datetime")  <- "2024-02-15"
+attr(t2_grow, "datetime") <- "2024-06-20"
+attr(t3_peak, "datetime") <- "2024-09-10"
+
+# Extract leakage-free pooled multi-temporal embeddings (metadata = "none")
+emb_mt <- prithvi_embed(
+  list(t1_dry, t2_grow, t3_peak),
+  model = enc,
+  sensor = "hls2-s30",
+  multi_temporal = TRUE,
+  metadata = "none"
+)
+print(emb_mt)
+dim(emb_mt)
+```
+
+For `-TL` models (`tiny-TL`, `100M-TL`, `300M-TL`, `600M-TL`), you can also
+activate acquisition timestamps (`[year, julian_day]`) and WGS84 centroids
+(`[lat, lon]`) via `metadata = "full"`:
+
+```{r, eval = has_torch}
+emb_tl <- prithvi_embed(
+  list(t1_dry, t2_grow, t3_peak),
+  model = enc,
+  sensor = "hls2-s30",
+  multi_temporal = TRUE,
+  metadata = "full"
+)
+as.data.frame(emb_tl)[, 1:5]
+```
+
+## 3. Dense Spatio-Temporal Patch Rasters
+
+`prithvi_embed_patches()` preserves spatial structure on the `(H / P, W / P)`
+patch grid (`14 x 14` for `224 x 224` at `P = 16`), supporting temporal mean
+pooling (`D` layers), temporal concatenation (`T * D` layers for segmentation
+heads), or principal components (`n_pcs`):
+
+```{r, eval = has_torch}
+pcs <- prithvi_embed_patches(
+  list(t1_dry, t2_grow, t3_peak),
+  model = enc,
+  multi_temporal = TRUE,
+  n_pcs = 3L
+)
+pcs
+```
+
+## 4. Spatial Similarity and Area of Applicability (AOA)
+
+Before projecting suitability or regression models into new regions, compute
+unit-sphere spatial folds and Meyer and Pebesma (2021) Area of Applicability
+diagnostics:
+
+```{r}
+set.seed(42)
+lon <- runif(40, -104.5, -99.0)
+lat <- runif(40, 18.5, 22.0)
+train_mat <- matrix(rnorm(40 * 16), nrow = 40, ncol = 16)
+target_mat <- rbind(train_mat[1:4, ], matrix(rnorm(2 * 16, mean = 6), nrow = 2))
+
+folds <- prithvi_spatial_folds(lon, lat, k = 4L)
+aoa <- prithvi_aoa(train_mat, target_mat, folds = folds)
+print(aoa)
+aoa$aoa
+```

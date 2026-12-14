@@ -1,0 +1,196 @@
+# Prithvi-EO-2.0 Preconfigured 6-Band HLS V2 Reflectance Specifications
+# All official IBM/NASA Prithvi-EO-2.0 checkpoints share identical HLS V2
+# surface-reflectance statistics (0..10000 scale, 30 m nominal GSD) across six
+# harmonized optical/SWIR channels: Blue, Green, Red, Narrow NIR, SWIR 1, SWIR 2.
+
+hls2-s30:
+  description: "NASA Harmonized Landsat Sentinel-2 (Sentinel-2 MSI 30 m)"
+  stac_collection: "hls2-s30"
+  band_order:
+    - blue
+    - green
+    - red
+    - nir08
+    - swir16
+    - swir22
+  stac_assets:
+    - B02
+    - B03
+    - B04
+    - B8A
+    - B11
+    - B12
+  rgb_indices:
+    - 2
+    - 1
+    - 0
+  gsd: 30
+  nodata: -9999
+  scale_factor: 1.0
+  add_offset: 0.0
+  bands:
+    mean:
+      blue: 1087.0
+      green: 1342.0
+      red: 1433.0
+      nir08: 2734.0
+      swir16: 1958.0
+      swir22: 1363.0
+    std:
+      blue: 2248.0
+      green: 2179.0
+      red: 2178.0
+      nir08: 1850.0
+      swir16: 1242.0
+      swir22: 1049.0
+    wavelength:
+      blue: 0.493
+      green: 0.560
+      red: 0.665
+      nir08: 0.865
+      swir16: 1.610
+      swir22: 2.190
+
+hls2-l30:
+  description: "NASA Harmonized Landsat Sentinel-2 (Landsat 8/9 OLI 30 m)"
+  stac_collection: "hls2-l30"
+  band_order:
+    - blue
+    - green
+    - red
+    - nir08
+    - swir16
+    - swir22
+  stac_assets:
+    - B02
+    - B03
+    - B04
+    - B05
+    - B06
+    - B07
+  rgb_indices:
+    - 2
+    - 1
+    - 0
+  gsd: 30
+  nodata: -9999
+  scale_factor: 1.0
+  add_offset: 0.0
+  bands:
+    mean:
+      blue: 1087.0
+      green: 1342.0
+      red: 1433.0
+      nir08: 2734.0
+      swir16: 1958.0
+      swir22: 1363.0
+    std:
+      blue: 2248.0
+      green: 2179.0
+      red: 2178.0
+      nir08: 1850.0
+      swir16: 1242.0
+      swir22: 1049.0
+    wavelength:
+      blue: 0.482
+      green: 0.561
+      red: 0.655
+      nir08: 0.865
+      swir16: 1.609
+      swir22: 2.201
+
+sentinel-2-l2a:
+  description: "Copernicus Sentinel-2 L2A Surface Reflectance (6 HLS-equivalent bands)"
+  stac_collection: "sentinel-2-l2a"
+  band_order:
+    - blue
+    - green
+    - red
+    - nir08
+    - swir16
+    - swir22
+  stac_assets:
+    - B02
+    - B03
+    - B04
+    - B8A
+    - B11
+    - B12
+  rgb_indices:
+    - 2
+    - 1
+    - 0
+  gsd: 30
+  nodata: 0
+  scale_factor: 1.0
+  add_offset: 0.0
+  bands:
+    mean:
+      blue: 1087.0
+      green: 1342.0
+      red: 1433.0
+      nir08: 2734.0
+      swir16: 1958.0
+      swir22: 1363.0
+    std:
+      blue: 2248.0
+      green: 2179.0
+      red: 2178.0
+      nir08: 1850.0
+      swir16: 1242.0
+      swir22: 1049.0
+    wavelength:
+      blue: 0.493
+      green: 0.560
+      red: 0.665
+      nir08: 0.865
+      swir16: 1.610
+      swir22: 2.190
+
+landsat-c2l2-sr:
+  description: "USGS Landsat Collection 2 Level-2 Surface Reflectance (rescaled to HLS 0..10000)"
+  stac_collection: "landsat-c2-l2"
+  band_order:
+    - blue
+    - green
+    - red
+    - nir08
+    - swir16
+    - swir22
+  stac_assets:
+    - blue
+    - green
+    - red
+    - nir08
+    - swir16
+    - swir22
+  rgb_indices:
+    - 2
+    - 1
+    - 0
+  gsd: 30
+  nodata: 0
+  scale_factor: 0.275
+  add_offset: -2000.0
+  bands:
+    mean:
+      blue: 1087.0
+      green: 1342.0
+      red: 1433.0
+      nir08: 2734.0
+      swir16: 1958.0
+      swir22: 1363.0
+    std:
+      blue: 2248.0
+      green: 2179.0
+      red: 2178.0
+      nir08: 1850.0
+      swir16: 1242.0
+      swir22: 1049.0
+    wavelength:
+      blue: 0.482
+      green: 0.561
+      red: 0.655
+      nir08: 0.865
+      swir16: 1.609
+      swir22: 2.201

@@ -1,0 +1,110 @@
+url: https://alrobles.github.io/rprithvi/
+destination: _site
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#1a4b7c"
+    code_font:
+      google: "JetBrains Mono"
+
+navbar:
+  structure:
+    left: [intro, articles, reference, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/rprithvi-quickstart.html
+    articles:
+      text: Guides & Python vs. R
+      menu:
+        - text: "Getting Started with rprithvi"
+          href: articles/rprithvi-quickstart.html
+        - text: "Python (TerraTorch / PrithviViT) vs. R (rprithvi): Side-by-Side Guide"
+          href: articles/python-to-r-comparison.html
+        - text: "Multi-Temporal Phenology, Spatial Probes, LoRA & Area of Applicability"
+          href: articles/multitemporal-ecological-case-study.html
+
+reference:
+  - title: Package, Model Catalog & HLS Sensors
+    desc: Inspect the six official Prithvi-EO-2.0 architectures and 6-band HLS sensor specifications.
+    contents:
+      - rprithvi-package
+      - prithvi_models
+      - prithvi_sensors
+      - prithvi_sensor_spec
+
+  - title: Weights & Encoder Loading
+    desc: Download, verify (SHA-256), and instantiate pretrained or synthetic Prithvi-EO-2.0 encoders.
+    contents:
+      - prithvi_load_encoder
+      - prithvi_weights_registry
+      - prithvi_weights_path
+      - prithvi_default_device
+      - prithvi_synthetic_encoder
+
+  - title: Single-Date & Multi-Temporal Embedding Extraction
+    desc: Extract pooled embeddings and dense spatial/spatio-temporal patch rasters from terra::SpatRaster or cubes.
+    contents:
+      - prithvi_embed
+      - prithvi_embed_patches
+      - prithvi_prepare_tensor
+      - new_prithvi_embeddings
+      - print.prithvi_embeddings
+      - dim.prithvi_embeddings
+      - as.matrix.prithvi_embeddings
+      - as.data.frame.prithvi_embeddings
+
+  - title: STAC HLS & Sentinel-2 Imagery Retrieval
+    desc: Fetch single-date or phenological multi-frame UTM chips from Microsoft Planetary Computer via rstac and GDAL.
+    contents:
+      - prithvi_fetch_chip
+      - prithvi_fetch_chips
+      - prithvi_stac_asset_map
+      - prithvi_utm_epsg
+
+  - title: Spatial Similarity & Area of Applicability
+    desc: Unit-sphere spatial blocking, cosine similarity search, and Meyer & Pebesma (2021) AOA diagnostics.
+    contents:
+      - prithvi_cosine_similarity
+      - prithvi_aoa
+      - print.prithvi_aoa
+      - prithvi_spatial_folds
+      - prithvi_chord_coords
+
+  - title: Supervised Probes & Multi-Temporal LoRA Fine-Tuning
+    desc: Adapt frozen embeddings or fine-tune Prithvi-EO-2.0 end-to-end with Low-Rank Adaptation in native torch.
+    contents:
+      - prithvi_probe
+      - predict.prithvi_probe
+      - prithvi_predict_raster
+      - prithvi_lora_linear
+      - prithvi_inject_lora
+      - prithvi_lora_summary
+      - prithvi_finetune
+      - predict.prithvi_finetuned
+
+  - title: Honest Geospatial Evaluation, Conformal UQ & Diversity
+    desc: Spatial cross-validation splits, coordinate/TL ablations, conformal prediction intervals, residual Moran's I, and Hill diversity.
+    contents:
+      - prithvi_spatial_cv_splits
+      - prithvi_evaluate
+      - prithvi_conformal
+      - prithvi_moran_i
+      - prithvi_geo_diversity
+
+  - title: Low-Level Prithvi-EO-2.0 Torch Modules & 3D Encodings
+    desc: Native LibTorch nn_module building blocks and 3D/temporal/location encodings matching PyTorch PrithviViT.
+    contents:
+      - prithvi_encoder_module
+      - prithvi_patch_embed
+      - prithvi_block
+      - prithvi_attention
+      - prithvi_mlp
+      - prithvi_temporal_encoder
+      - prithvi_location_encoder
+      - posemb_sincos_1d_prithvi
+      - posemb_sincos_3d
+      - prithvi_interpolate_pos_encoding
+      - prithvi_encode_metadata
