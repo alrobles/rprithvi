@@ -84,15 +84,15 @@ ev <- prithvi_evaluate(
 print(ev)
 #> Prithvi-EO-2.0 Geospatial Evaluation Card (regression, spatial CV = sloo)
 #>           model cv_scheme    rmse     mae      r2 spearman residual_moran_i
-#>  prithvi_nometa    random  8.5988  7.0363  0.6930   0.8144           0.0350
-#>  prithvi_nometa      sloo 10.0724  8.0077  0.5788   0.7637           0.0996
-#>      coord_only    random 17.4952 13.9772 -0.2708  -0.1413          -0.0847
-#>      coord_only      sloo 22.0224 18.0208 -1.0136   0.0726           0.2968
+#>  prithvi_nometa    random 12.2574  9.3262  0.3146   0.5359          -0.0032
+#>  prithvi_nometa      sloo 12.4546  9.9585  0.2923   0.5737          -0.0961
+#>      coord_only    random 19.2817 15.2251 -0.6962  -0.5181          -0.2164
+#>      coord_only      sloo 22.1406 17.8402 -1.2364  -0.0291           0.1922
 #>  moran_p
-#>    0.495
-#>    0.105
-#>    0.535
-#>    0.005
+#>    0.790
+#>    0.460
+#>    0.030
+#>    0.015
 
 # Locally adaptive 90% split conformal intervals from out-of-fold spatial predictions
 cf <- prithvi_conformal(
@@ -105,12 +105,12 @@ cf <- prithvi_conformal(
   local_k = 12L
 )
 cf$predictions
-#>       pred    lower    upper    width
-#> 1 32.82393 19.23004 46.41782 27.18778
-#> 2 62.14735 48.55346 75.74124 27.18778
-#> 3 40.09842 12.12348 68.07335 55.94987
-#> 4 48.76515 37.59896 59.93135 22.33239
-#> 5 30.00961 16.41572 43.60349 27.18778
+#>       pred     lower     upper    width
+#> 1 26.98633  4.064726  49.90794 45.84321
+#> 2 38.79558  6.675408  70.91575 64.24034
+#> 3 32.88420  8.038290  57.73011 49.69182
+#> 4 49.97725 17.857077  82.09742 64.24034
+#> 5 74.60786 42.487690 106.72803 64.24034
 ```
 
 ## 3. Wall-to-Wall Raster Prediction with Conformal Bounds & AOA
@@ -165,5 +165,5 @@ ft <- prithvi_finetune(
 print(ft)
 #> <prithvi_finetuned> mode=pooled, task=regression, T=4, rank=2, blocks=1,2, trainable=832 (1.103%)
 predict(ft, hls_cubes[1:3, , , , , drop = FALSE])
-#> [1] 47.70539 48.84302 49.42054
+#> [1] 43.69862 42.25814 43.18187
 ```

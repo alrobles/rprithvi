@@ -156,5 +156,5 @@ chips <- array(runif(6 * 6 * 2 * 32 * 32, 200, 3000), dim = c(6L, 6L, 2L, 32L, 3
 y <- c(12.5, 18.0, 25.4, 30.1, 41.2, 50.0)
 ft <- prithvi_finetune(chips, y, model = mini, rank = 2L, epochs = 10L, seed = 42L)
 predict(ft, chips[1:2, , , , , drop = FALSE])
-#> [1] 28.24120 29.90929
+#> [1] 30.74555 27.55527
 ```

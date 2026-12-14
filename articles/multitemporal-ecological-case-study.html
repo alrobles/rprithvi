@@ -63,7 +63,7 @@
       <h1>Multi-Temporal Phenology, Spatial Probes, LoRA &amp; Area of Applicability</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/alrobles/rprithvi/blob/main/vignettes/multitemporal-ecological-case-study.Rmd" class="external-link"><code>vignettes/multitemporal-ecological-case-study.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/alrobles/rprithvi/blob/v0.2.0/vignettes/multitemporal-ecological-case-study.Rmd" class="external-link"><code>vignettes/multitemporal-ecological-case-study.Rmd</code></a></small>
       <div class="d-none name"><code>multitemporal-ecological-case-study.Rmd</code></div>
     </div>
 
@@ -154,15 +154,15 @@ random CV and buffered Spatial Leave-One-Out / block CV
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ev</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Prithvi-EO-2.0 Geospatial Evaluation Card (regression, spatial CV = sloo)</span></span>
 <span><span class="co">#&gt;           model cv_scheme    rmse     mae      r2 spearman residual_moran_i</span></span>
-<span><span class="co">#&gt;  prithvi_nometa    random  8.5988  7.0363  0.6930   0.8144           0.0350</span></span>
-<span><span class="co">#&gt;  prithvi_nometa      sloo 10.0724  8.0077  0.5788   0.7637           0.0996</span></span>
-<span><span class="co">#&gt;      coord_only    random 17.4952 13.9772 -0.2708  -0.1413          -0.0847</span></span>
-<span><span class="co">#&gt;      coord_only      sloo 22.0224 18.0208 -1.0136   0.0726           0.2968</span></span>
+<span><span class="co">#&gt;  prithvi_nometa    random 12.2574  9.3262  0.3146   0.5359          -0.0032</span></span>
+<span><span class="co">#&gt;  prithvi_nometa      sloo 12.4546  9.9585  0.2923   0.5737          -0.0961</span></span>
+<span><span class="co">#&gt;      coord_only    random 19.2817 15.2251 -0.6962  -0.5181          -0.2164</span></span>
+<span><span class="co">#&gt;      coord_only      sloo 22.1406 17.8402 -1.2364  -0.0291           0.1922</span></span>
 <span><span class="co">#&gt;  moran_p</span></span>
-<span><span class="co">#&gt;    0.495</span></span>
-<span><span class="co">#&gt;    0.105</span></span>
-<span><span class="co">#&gt;    0.535</span></span>
-<span><span class="co">#&gt;    0.005</span></span>
+<span><span class="co">#&gt;    0.790</span></span>
+<span><span class="co">#&gt;    0.460</span></span>
+<span><span class="co">#&gt;    0.030</span></span>
+<span><span class="co">#&gt;    0.015</span></span>
 <span></span>
 <span><span class="co"># Locally adaptive 90% split conformal intervals from out-of-fold spatial predictions</span></span>
 <span><span class="va">cf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prithvi_conformal.html">prithvi_conformal</a></span><span class="op">(</span></span>
@@ -175,12 +175,12 @@ random CV and buffered Spatial Leave-One-Out / block CV
 <span>  local_k <span class="op">=</span> <span class="fl">12L</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">cf</span><span class="op">$</span><span class="va">predictions</span></span>
-<span><span class="co">#&gt;       pred    lower    upper    width</span></span>
-<span><span class="co">#&gt; 1 32.82393 19.23004 46.41782 27.18778</span></span>
-<span><span class="co">#&gt; 2 62.14735 48.55346 75.74124 27.18778</span></span>
-<span><span class="co">#&gt; 3 40.09842 12.12348 68.07335 55.94987</span></span>
-<span><span class="co">#&gt; 4 48.76515 37.59896 59.93135 22.33239</span></span>
-<span><span class="co">#&gt; 5 30.00961 16.41572 43.60349 27.18778</span></span></code></pre></div>
+<span><span class="co">#&gt;       pred     lower     upper    width</span></span>
+<span><span class="co">#&gt; 1 26.98633  4.064726  49.90794 45.84321</span></span>
+<span><span class="co">#&gt; 2 38.79558  6.675408  70.91575 64.24034</span></span>
+<span><span class="co">#&gt; 3 32.88420  8.038290  57.73011 49.69182</span></span>
+<span><span class="co">#&gt; 4 49.97725 17.857077  82.09742 64.24034</span></span>
+<span><span class="co">#&gt; 5 74.60786 42.487690 106.72803 64.24034</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="wall-to-wall-raster-prediction-with-conformal-bounds-aoa">3. Wall-to-Wall Raster Prediction with Conformal Bounds &amp;
@@ -234,7 +234,7 @@ activations:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">ft</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;prithvi_finetuned&gt; mode=pooled, task=regression, T=4, rank=2, blocks=1,2, trainable=832 (1.103%)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">ft</span>, <span class="va">hls_cubes</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, , , , , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 47.70539 48.84302 49.42054</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 43.69862 42.25814 43.18187</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

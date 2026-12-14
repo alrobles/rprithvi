@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/alrobles/rprithvi/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/alrobles/rprithvi/blob/v0.2.0/inst/CITATION)
 
 Robles-Fernandez A (2026). *rprithvi: Native Interface to the
 'Prithvi-EO-2.0' Earth-Observation Foundation Models*. R package version

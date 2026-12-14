@@ -184,8 +184,8 @@ emb_tl <- prithvi_embed(
   metadata = "full"
 )
 as.data.frame(emb_tl)[, 1:5]
-#>   id   emb_0001 emb_0002  emb_0003  emb_0004
-#> 1  1 -0.4175032 -0.88554 -1.618922 -0.727757
+#>   id  emb_0001  emb_0002  emb_0003  emb_0004
+#> 1  1 0.1520391 0.1879153 -0.819056 -1.375815
 ```
 
 ## 3. Dense Spatio-Temporal Patch Rasters
@@ -212,8 +212,8 @@ pcs
 #> coord. ref. : WGS 84 / UTM zone 13N (EPSG:32613)
 #> source(s)   : memory
 #> names       : prithvi_pc_01, prithvi_pc_02, prithvi_pc_03
-#> min values  :     -0.902394,     -1.222814,     -0.776155
-#> max values  :      1.634533,      0.885348,      0.696687
+#> min values  :     -1.504339,     -1.141006,     -0.668388
+#> max values  :      1.183216,      0.884551,      0.489363
 ```
 
 ## 4. Spatial Similarity and Area of Applicability (AOA)

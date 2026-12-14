@@ -46,7 +46,7 @@ activations across epochs."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Fine-Tune a 'Prithvi-EO-2.0' Encoder End-to-End with 'LoRA' Adapters</h1>
-      <small class="dont-index">Source: <a href="https://github.com/alrobles/rprithvi/blob/main/R/lora.R" class="external-link"><code>R/lora.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/alrobles/rprithvi/blob/v0.2.0/R/lora.R" class="external-link"><code>R/lora.R</code></a></small>
       <div class="d-none name"><code>prithvi_finetune.Rd</code></div>
     </div>
 
@@ -201,7 +201,7 @@ LoRA-adapted <code>PrithviEncoder</code>), <code>head</code> (<code>nn_linear</c
 <span class="r-in"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12.5</span>, <span class="fl">18.0</span>, <span class="fl">25.4</span>, <span class="fl">30.1</span>, <span class="fl">41.2</span>, <span class="fl">50.0</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="fu">prithvi_finetune</span><span class="op">(</span><span class="va">chips</span>, <span class="va">y</span>, model <span class="op">=</span> <span class="va">mini</span>, rank <span class="op">=</span> <span class="fl">2L</span>, epochs <span class="op">=</span> <span class="fl">10L</span>, seed <span class="op">=</span> <span class="fl">42L</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">ft</span>, <span class="va">chips</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, , , , , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 28.24120 29.90929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 30.74555 27.55527</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

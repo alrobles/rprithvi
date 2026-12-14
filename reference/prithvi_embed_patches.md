@@ -158,6 +158,6 @@ pr
 #> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
 #> source(s)   : memory
 #> names       : prithvi_pc_01, prithvi_pc_02, prithvi_pc_03
-#> min values  :     -2.114017,     -1.781567,     -0.839217
-#> max values  :      2.143303,      0.875924,      1.243666
+#> min values  :     -2.414383,     -3.172622,     -2.088911
+#> max values  :      3.288925,      1.635177,      1.159474
 ```

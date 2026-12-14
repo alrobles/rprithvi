@@ -74,6 +74,6 @@ prithvi_predict_raster(fit, pr)
 #> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)
 #> source(s)   : memory
 #> name        : prediction
-#> min value   :  12.468111
-#> max value   :  58.530052
+#> min value   :   8.390222
+#> max value   :  62.541705
 ```
